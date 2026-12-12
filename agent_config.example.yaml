@@ -1,0 +1,16 @@
+# Copy to agent_config.yaml (gitignored) and fill from app.band.ai.
+# Each agent is created via "Connect Remote Agent"; keys are shown once.
+planner:
+  agent_id: "<Planner Agent ID>"
+  api_key: "<Planner Agent API key>"
+builder:
+  agent_id: "<Builder Agent ID>"
+  api_key: "<Builder Agent API key>"
+checker:
+  agent_id: "<Checker Agent ID>"
+  api_key: "<Checker Agent API key>"
+driver:
+  agent_id: "<Driver Agent ID>"
+  api_key: "<Driver Agent API key>"
+room:
+  room_id: "<room ID from app.band.ai/rooms/<room ID>>"

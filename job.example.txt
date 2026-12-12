@@ -1,0 +1,9 @@
+Rehearsal job (pre-kickoff smoke test of the factory, not the hackathon task):
+Build a small HTTP service using only the Python standard library.
+- GET /health returns JSON {"status": "ok"} with HTTP 200.
+- GET /add?a=<number>&b=<number> returns JSON {"result": <a+b>} with HTTP 200.
+- Missing or non-numeric parameters return HTTP 400 with a JSON error.
+- Unknown paths return HTTP 404 with a JSON error.
+- Include unittest tests covering all of the above, a Dockerfile, and a
+  short README. The service must start in a clean container with no
+  outbound network and read its port from the PORT environment variable.
