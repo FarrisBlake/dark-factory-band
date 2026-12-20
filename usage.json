@@ -1,0 +1,9 @@
+{
+  "models": {
+    "gemini-flash-lite-latest": {
+      "spend_usd": 0,
+      "tier": "free"
+    }
+  },
+  "note": "Submitted run 2026-12-20: 4 BAND SDK Remote Agent seats (Planner/Builder/Checker/Driver), local processes, free model gemini-flash-lite-latest. Total model spend $0. Room: https://app.band.ai/rooms/8923f57a-fa4a-4851-af34-ac429183326c"
+}

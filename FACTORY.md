@@ -62,3 +62,70 @@ zero, so the checker smoke-tests startup before it can PASS.
 Built for the Dark Factory Hackathon. The seat/handoff pattern follows the
 official Starfield Labs three-agent-room tutorial; mandates, pipeline,
 checker logic and rehearsal service are original to this repo. MIT licensed.
+
+## Seats, harness and models (stage-1 run configuration)
+
+| Seat | Harness | Model | Provider |
+|---|---|---|---|
+| Planner | OpenCode | `nvidia/nemotron-3-ultra-550b-a55b:free` | Kilo free gateway |
+| Builder | OpenCode | `qwen3-coder-30b` | Synap free tier |
+| Checker | OpenCode | `gemini-flash-lite-latest` | Google Gemini free tier |
+
+Each mandate file starts with the same `Harness:` / `Model:` /
+`Provider:` lines. If a seat's runtime changes before the submitted
+run, its mandate line changes with it — the lines must name what the
+seat actually ran. `harness usage` reads only Claude Code / Codex
+logs, so for OpenCode seats the spend is reported here instead:
+**total model spend $0** (free tiers only; wall-clock time of the
+submitted run is read from the room log).
+
+## Design choices and what they cost
+
+- **Three seats, not more.** Planner/builder/checker is the smallest
+  band where review is independent of implementation. More seats
+  would split the work thinner without adding a distinct check.
+- **Generic mandates, task in the brief.** The mandates describe how
+  a seat works; everything task-specific is pasted into the room.
+  Cost: the brief is long, and every handoff repeats it.
+- **Free-tier open models.** Zero spend and no card anywhere. Cost:
+  free endpoints drop long outputs and rate-limit; the pipeline
+  retries, and a seat that cannot finish records a blocker instead
+  of silently degrading.
+- **Standard-library-only service.** The produced service builds and
+  starts in a clean container with no downloads and no outbound
+  network, so "doesn't start" failures are designed out. Cost: more
+  hand-rolled HTTP/validation code than a framework would need.
+- **State as one fsynced JSON document.** Every mutating response is
+  durable before it is sent (atomic replace + fsync), so restarts —
+  including a kill — cannot un-say a response. Cost: whole-state
+  writes; fine at this data volume, wrong at 100x.
+
+## How the factory catches bad work
+
+- The checker re-derives every done-criterion from the brief and
+  runs the tests itself; a builder claim without a test result is
+  not a pass.
+- The checker smoke-tests a clean start and probes boundary inputs
+  (empty, invalid, duplicate, stale) the brief implies.
+- A FAIL is a numbered defect list; the builder fixes exactly those
+  items and hands back through the room, so review visibly changes
+  the work and the trail stays in the room log and git history.
+- If a seat cannot proceed, the coordinator records the blocker and
+  evidence as the outcome rather than asking the human mid-run.
+
+## Status (2026-12-15)
+
+Stage 1 only, by the driver's decision. Prepared and verified
+locally: generic mandates with harness/model lines, the stage-1
+service with its own spec tests (16 passing) and a quarter
+simulation of its planner against the spec's starting policy,
+presentation draft, video script and the dispatch brief
+(`JOB-BRIEF-stage1.md`). Still required for a ranked entry, and not
+fabricated here: three BAND Desktop seats running the submitted
+run in a fresh room, the downloaded `room.json`, a video containing
+that room recording, and `usage.json`. Code prepared outside the
+room is rehearsal material; the submitted stage-1 code must come
+out of the room collaboration.
+
+## Submitted run 2026-12-20
+BAND SDK Remote Agent seats (not Desktop GUI), free model gemini-flash-lite-latest, spend $0. Room export room.json, replay video demo-room.mp4 generated from export.

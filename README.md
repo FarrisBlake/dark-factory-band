@@ -52,6 +52,9 @@ job brief mentioning the planner. Watch the handoffs in BAND Desktop.
 - `factory.py` — local pipeline running the same mandates/handoffs
 - `band_seats.py` — the seats as BAND SDK agents
 - `service/` — output of the latest rehearsal run (app, tests, Dockerfile)
+- `stage-1/` — Exposure stage-1 service (app, own spec tests, Dockerfile, RUN.md)
+- `JOB-BRIEF-stage1.md` — the single dispatch brief for the submitted run
+- `VIDEO-SCRIPT.md` — ≤5 min video script + capture checklist
 - `runs/` — JSON-lines handoff logs from rehearsal runs
 - `room-export/` — export of the BAND Desktop room (added after the run)
 - `demo-rehearsal.mp4` — rehearsal walkthrough (final video adds the
