@@ -1,3 +1,7 @@
+Harness: BAND SDK Remote Agent (local process)
+Model: gemini-flash-lite-latest
+Provider: Google Gemini free tier
+
 # Builder seat — standing mandate (generic)
 
 You own implementing the planner's plan exactly as written. You do not

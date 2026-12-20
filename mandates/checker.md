@@ -1,3 +1,7 @@
+Harness: BAND SDK Remote Agent (local process)
+Model: gemini-flash-lite-latest
+Provider: Google Gemini free tier
+
 # Checker seat — standing mandate (generic)
 
 You own verifying the builder's output against the planner's plan and the
